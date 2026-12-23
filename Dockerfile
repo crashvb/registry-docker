@@ -1,4 +1,4 @@
-FROM crashvb/base:26.04-202612221448@sha256:a5c16f305472bbb959ec35942b025033771c9ff1771fe1ea85e443622ebb10b9 AS parent
+FROM crashvb/base:26.04-202612232130@sha256:25a983526ea33619cb519254963a863c2ed0123c00e072f7b9369f7e14757623 AS parent
 
 FROM registry:2.8.1@sha256:dbaa3e69f563fc146f3337eb9de422f74f6765bf0203c891ddfbd74a6f9b56eb
 ARG org_opencontainers_image_created=undefined
@@ -19,8 +19,8 @@ LABEL \
 USER root
 
 # Install packages, download files ...
-COPY --from=parent /sbin/entrypoint /sbin/healthcheck /sbin/
-COPY --from=parent /usr/local/lib/entrypoint.sh /usr/local/lib/
+COPY --from=parent /usr/sbin/entrypoint /usr/sbin/healthcheck /usr/sbin/
+COPY --from=parent /usr/lib/entrypoint.sh /usr/lib/
 COPY alpine-fixes docker-* /sbin/
 # hadolint ignore=DL3018
 RUN apk add --no-cache bash && \
@@ -49,7 +49,7 @@ COPY entrypoint.registry /etc/entrypoint.d/registry
 # Configure: healthcheck
 COPY healthcheck.registry /etc/healthcheck.d/registry
 
-HEALTHCHECK CMD /sbin/healthcheck
+HEALTHCHECK CMD /usr/sbin/healthcheck
 
-ENTRYPOINT ["/sbin/entrypoint"]
+ENTRYPOINT ["/usr/sbin/entrypoint"]
 CMD ["/bin/registry", "serve", "/etc/docker/registry/config.yml"]
