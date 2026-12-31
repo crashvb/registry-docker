@@ -2,9 +2,11 @@
 
 set -e -o pipefail
 
+: "${EP_RUN:?}" "${REGISTRY_AUTH_HTPASSWD_PATH:?}"
+
 # Configure: registry
 if [[ ! -e "${EP_RUN}" ]] ; then
-	log "Configuring $(basename "${0}") for first run ..."
+	logger_info "Configuring $(basename "${0}") for first run ..."
 
 	# Generate keypairs ...
 	generate_rsakey registry
@@ -14,12 +16,12 @@ if [[ ! -e "${EP_RUN}" ]] ; then
 	update-ca-certificates
 
 	# .htpasswd ...
-	log "Generating: .htpasswd ..."
+	logger_info "Generating: .htpasswd ..."
 	install -g root -m 0644 -o root /dev/null "${REGISTRY_AUTH_HTPASSWD_PATH}"
 	export REGISTRY_USERS="${REGISTRY_USERS:=admin}"
 	for i in $(echo "${REGISTRY_USERS}" | sed --expression="s/,/ /g"); do
 		user="${i,,}"
-		log "	${user}"
+		logger_info "	${user}"
 		generate_password "registry_${user}"
 		var="REGISTRY_${user^^}_PASSWORD"
 		htpasswd -bB "${REGISTRY_AUTH_HTPASSWD_PATH}" "${user}" "${!var}"

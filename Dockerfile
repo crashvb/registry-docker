@@ -1,4 +1,4 @@
-FROM crashvb/base:26.04-202612232130@sha256:25a983526ea33619cb519254963a863c2ed0123c00e072f7b9369f7e14757623 AS parent
+FROM crashvb/base:26.04-202612301747@sha256:3ce88425b808a448c362c8268f0fc10da374f242c1cf22d30f37a56a15a1a044 AS parent
 
 FROM registry:2.8.1@sha256:dbaa3e69f563fc146f3337eb9de422f74f6765bf0203c891ddfbd74a6f9b56eb
 ARG org_opencontainers_image_created=undefined
